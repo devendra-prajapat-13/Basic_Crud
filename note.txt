@@ -1,0 +1,116 @@
+what is Authentication:-
+Authentication is the process of verfiying the user detailed who are you to to system 
+
+what is Authorization :-
+Authorization determinse what you are allow to do whats rigth do you have to do 
+
+for exmaple :- loginig into a bank account  is Authentication 
+               and  being able to transfer money but not access the another people account  is Authorization 
+
+What is jsonwebtoken:-
+
+it is a npm package library that are used to generate aur verify jwt token 
+it is not a nodejs build in module like fs , http 
+when we want to use it first install it from npm i jsonwebtoken
+
+what is jwt :-
+
+JWT ek token hai jo authentication aur authorization ke liye use hota hai. Jab user login karta hai to server ek JWT generate karke deta hai. Is token me user ke baare me kuch information hoti hai (jaise userId, role, email, etc.). Phir har request ke sath client ye token bhejta hai, jisse server verify karke samajh jata hai ki request ek valid authenticated user ki taraf se aayi hai.
+
+🔑 JWT ke 3 parts hote hain (dot . se separated):
+
+Header → Algorithm & token type
+
+Payload → User data (claims)
+
+Signature → Verify karta hai ki token me ched-छाड़ nahi hui
+
+types of alogorithm that used in header 
+
+1) symmetric algorithms:-  Ye algorithms ek secret key use karte hain jo sirf server ke paas hoti hai.
+2) asymmetric algorithms:- Ye algorithms public-private key pair use karte hain.
+3) asymmetric, elliptic curve :- Zyada modern aur chhoti signature ke liye.
+
+how to genrate token :- 
+
+first we have to install jsonwebtoken
+
+npm install jsonwebtoken
+
+import jwt from "jsonwebtoken";
+
+const tokengenrate = (userid , email)=>{
+     let Payload = {userId , email};
+     token = jwt.sign(Payload , secretKey, {expiresIn:"in"}); // sign is method that are used to genrate token 
+     console.log(toke);
+     return token;
+}
+
+Payload:- ye wo data hai jo tum token ke andar rakhna chahte ho (user info, role, etc.).
+secretKey:- ek secret string jo sirf server ko pata hai (isse hi signature generate hota hai)
+Signature → ye proof hai ki token genuine hai aur server ne hi banaya hai, kisi ne modify nahi kiya
+
+
+code for verify token:-
+
+export const authenticate = (request , response , next)=>{
+      const header  = req.headers["authorization"];
+      if(!header)
+          return response.status(401).json({error:"token is missing"});
+      const token = header.split(" ")[1];
+      try{
+          const decode = jwt.verify(token , "secretKey");
+          request.user = decode;
+          next(); 
+      }
+      chatch(err)
+      {
+           console.log(err);
+           response.status(500).json({error:"internla server error"});
+      }
+}  
+
+How to Hash Password in js:-
+
+Bycrypt:- bcrypt ek npm package (library) hai jo specifically password hashing ke liye use hota hai.
+
+saltKey:- ek random string jo har password ke sath add kar di jati hai hashing se pehle
+
+agar aap simple password hash karte ho without salt se to same hash result dega har user keliye
+for exmaple 100 user he sab ka password 123456 un sab ka hash same hoga to attacker ko keval ek hash crack karna he fir usi se sare sare password guess ho jaynege 
+
+how to Bycrypt password:-
+
+const signUp = async(request , response , next)=>{
+      let {name , email , password , contact} = request.body;
+
+      let saltKey =await bcrypt.gensalt(12); // yha se ek random string milegi jisko password ke sath mix kar denge 
+
+      password = await bcrypt.hash(password , saltKey);
+      const user = await User.create({name , email , password , contact});
+      if(!user)
+      {
+        return response.status().json({error:"user is not sign up"});
+      }
+
+      return response.status(201).json({message:"user signUp success"});
+}
+
+
+
+server side validation lagane ke liye 4-5 tarike he
+
+1) epxress validator:- isme ya to withMessage ya validationResult 
+2) joi 
+3) yup
+4) Zod
+
+
+
+
+
+
+
+
+
+
