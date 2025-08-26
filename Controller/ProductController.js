@@ -1,3 +1,4 @@
+import { response } from "express";
 import { Product } from "../model/productModel.js";
 
 
@@ -79,6 +80,23 @@ export const searchQueryParameter = async(request , response , next)=>{
      }
 
 }
+
+export const deleteProduct = async(request , response , next)=>{
+     try{
+          const {id} =  request.params
+          const deleteProduct = await Product.deleteOne({_id:id});
+          if(!deleteProduct)
+             return response.status(404).json({error:"Product not found || not deleted "})
+          return response.status(200).json({message:"Product deleted "});
+     }
+     catch(err)
+     {
+        console.log(err);
+        return response.status(500).json({error:"Internal server error "});
+     }
+     
+}
+
 
 
 
